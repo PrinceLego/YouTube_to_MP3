@@ -4,11 +4,10 @@ import subprocess
 from urllib.parse import urlparse, parse_qs, urlencode, urlunparse
 
 def clean_youtube_url(url: str) -> str:
-    """清理 YouTube 影片或播放列表 URL"""
     parsed = urlparse(url)
     query = parse_qs(parsed.query)
 
-    # 影片 URL
+    # 單一影片 URL
     if "v" in query and "list" not in query:
         return urlunparse(parsed._replace(query=urlencode({"v": query["v"][0]})))
     
@@ -65,7 +64,7 @@ def download_youtube_audio_one(urls, output_dir):
 
     os.makedirs(output_dir, exist_ok=True)
     for i, url in enumerate(urls, 1):
-        print(f"\n🎧 正在下載第 {i}/{len(urls)} 首: {url}")
+        print(f"\n正在下載第 {i}/{len(urls)} 首: {url}")
 
         cmd = [
             sys.executable, "-m", "yt_dlp",
